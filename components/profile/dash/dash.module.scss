@@ -1,0 +1,122 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1.4rem;
+
+  @media (max-width: 800px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card {
+  background: var(--page-bg);
+  border-radius: 16px;
+  padding: 1rem;
+
+  strong {
+    display: block;
+    font-size: 1.6rem;
+  }
+
+  span {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+}
+
+.lead {
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+
+  th,
+  td {
+    text-align: start;
+    padding: 0.65rem 0.4rem;
+    border-bottom: 1px solid var(--lightGray-color);
+    vertical-align: top;
+  }
+
+  th {
+    color: var(--muted);
+    font-weight: 700;
+  }
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.form {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 520px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.9rem;
+  }
+
+  input,
+  select,
+  textarea {
+    height: 42px;
+    border: 1px solid var(--lightGray-color);
+    border-radius: 10px;
+    padding: 0 0.7rem;
+    font: inherit;
+  }
+
+  textarea {
+    height: 90px;
+    padding: 0.6rem 0.7rem;
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--page-bg);
+}
+
+.ok {
+  background: #e7f6ec;
+  color: #1f7a3a;
+}
+
+.warn {
+  background: #fdecea;
+  color: #83070f;
+}
+
+.message {
+  margin-top: 0.6rem;
+  color: #1f7a3a;
+}
+
+.error {
+  margin-top: 0.6rem;
+  color: #83070f;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}

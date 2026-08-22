@@ -1,6 +1,7 @@
 import React from 'react';
 import styles from './ProfileCard.module.scss';
 import { useI18n } from '../../../context/LanguageContext';
+import { getRole } from '../../../utils/roles';
 
 const ProfileCard = ({ data }) => {
   const { t } = useI18n();
@@ -9,6 +10,13 @@ const ProfileCard = ({ data }) => {
   }
 
   const name = `${data.firstName || ''} ${data.lastName || ''}`.trim();
+  const role = getRole(data);
+  const roleLabel =
+    role === 'admin'
+      ? t('profile.roleAdmin')
+      : role === 'organizer'
+        ? t('profile.roleOrganizer')
+        : t('profile.roleGuest');
 
   return (
     <div className={styles.card}>
@@ -25,6 +33,7 @@ const ProfileCard = ({ data }) => {
       <div>
         <h2>{name || t('profile.title')}</h2>
         <p>{data.email}</p>
+        <p>{roleLabel}</p>
         <p className={styles.bio}>{data.description || t('profile.bio')}</p>
       </div>
     </div>

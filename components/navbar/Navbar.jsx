@@ -52,7 +52,7 @@ const Navbar = () => {
           <LanguageSwitcher />
           {isLoggedIn ? (
             <>
-              <Link href="/profile">{user?.firstName || t('nav.profile')}</Link>
+              <Link href="/profile">{user?.firstName || t('nav.dashboard')}</Link>
               <button type="button" onClick={handleLogout}>
                 {t('nav.logout')}
               </button>
@@ -93,7 +93,7 @@ const Navbar = () => {
                   <>
                     <li>
                       <Link href="/profile" onClick={() => setToggle(false)}>
-                        {t('nav.profile')}
+                        {t('nav.dashboard')}
                       </Link>
                     </li>
                     <li>

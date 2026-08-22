@@ -46,6 +46,7 @@ export const AuthProvider = ({ children }) => {
       'userName',
       `${payload.firstName || ''} ${payload.lastName || ''}`.trim()
     );
+    localStorage.setItem('userRole', payload.role || 'user');
   };
 
   const login = async (email, password) => {

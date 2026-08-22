@@ -37,6 +37,7 @@ const AuthService = {
     localStorage.removeItem('userId');
     localStorage.removeItem('userEmail');
     localStorage.removeItem('userName');
+    localStorage.removeItem('userRole');
   },
 
   startTokenCheck: () => {
