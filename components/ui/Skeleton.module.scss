@@ -1,0 +1,48 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+
+  @media screen and (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: #2a1d1d;
+  border-radius: 22px;
+  padding: 2rem 1.5rem;
+  min-height: 180px;
+}
+
+.line,
+.thumb {
+  background: linear-gradient(90deg, #3a2a2a, #4a3535, #3a2a2a);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 999px;
+}
+
+.thumb {
+  height: 120px;
+  border-radius: 16px;
+  margin-bottom: 1rem;
+}
+
+.line {
+  height: 14px;
+  margin-bottom: 0.7rem;
+}
+
+.short {
+  width: 55%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}

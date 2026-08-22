@@ -1,0 +1,36 @@
+.search {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(680px, 100%);
+  background: var(--white-color);
+  border-radius: 999px;
+  padding: 0.35rem 0.4rem 0.35rem 1.1rem;
+  box-shadow: var(--shadow);
+
+  svg {
+    color: var(--secondary-color);
+    flex-shrink: 0;
+  }
+
+  input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 1rem;
+    color: var(--black-color);
+    min-width: 0;
+  }
+
+  button {
+    border: none;
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    border-radius: 999px;
+    height: 42px;
+    padding: 0 1.2rem;
+    cursor: pointer;
+    font-weight: 700;
+  }
+}

@@ -2,36 +2,23 @@ import React from 'react';
 import axios from '../../../utils/axios';
 import EventsPerCategory from '../../../components/events/EventsPerCategory';
 
-const EventsCategory = (props) => {
-  const data = props.events;
-  return <EventsPerCategory data={data} />;
-};
+const EventsCategory = ({ events, city }) => (
+  <EventsPerCategory data={events} city={city} />
+);
 
 export default EventsCategory;
 
-export async function getStaticPaths() {
-  const { data: dataForCategories } = await axios.get('/categories');
-
-  const allPaths = dataForCategories.map((e) => {
-    return {
-      params: { category: e.category.toString() },
-    };
-  });
-
-  return {
-    paths: allPaths,
-    fallback: false,
-  };
-}
-
-export async function getStaticProps(context) {
+export async function getServerSideProps(context) {
   const id = context?.params.category;
-
-  const { data } = await axios.get('/events');
-
-  const events = data.filter((e) => e.category.category === id);
-
-  return {
-    props: { events },
-  };
+  try {
+    const { data } = await axios.get('/events', { params: { city: id } });
+    return {
+      props: {
+        events: data || [],
+        city: id,
+      },
+    };
+  } catch {
+    return { props: { events: [], city: id } };
+  }
 }

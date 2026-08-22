@@ -1,70 +1,76 @@
 .events {
-  display: flex;
-  flex-direction: column;
-  padding: 6rem 2rem;
+  padding: 7rem 0 4rem;
+  background: var(--page-bg);
   color: var(--black-color);
-  background-color: #ffffff;
+  min-height: 80vh;
 
-  label {
-    align-self: center;
-    padding: 1rem 0;
-    font-size: 90px;
-    mix-blend-mode: hard-light;
+  h1 {
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    margin-bottom: 0.5rem;
+  }
+}
 
-    @media screen and (max-width: 600px) {
-      font-size: 60px;
+.lead {
+  color: var(--muted);
+  max-width: 42ch;
+  margin-bottom: 1.5rem;
+}
+
+.searchWrap input {
+  width: min(360px, 100%);
+  height: 46px;
+  border: 1px solid var(--lightGray-color);
+  border-radius: 999px;
+  padding: 0 1rem;
+  margin-bottom: 1.8rem;
+  background: var(--white-color);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+
+  a {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    min-height: 280px;
+    display: block;
+    box-shadow: var(--shadow);
+
+    img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
     }
-    @media screen and (max-width: 300px) {
-      font-size: 40px;
+
+    div {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 1.3rem;
+      background: linear-gradient(transparent, rgba(28, 20, 20, 0.88));
+      color: var(--primary-color);
+    }
+
+    h2 {
+      font-size: 2rem;
+    }
+
+    p {
+      margin-top: 0.35rem;
+      color: #ddd2c8;
     }
   }
 
-  div {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-
-    a {
-      margin: 1rem;
-      border-radius: 30px;
-      position: relative;
-
-      img {
-        min-width: 410px;
-        height: 255px;
-        border-radius: 30px;
-
-        background: rgba(0, 0, 0, 0.1);
-        box-shadow: 4px 8px 5px rgba(0, 0, 0, 0.25);
-
-        &:hover {
-          box-shadow: 4px 10px 5px rgba(0, 0, 0, 0.25);
-        }
-        @media screen and (max-width: 600px) {
-          min-width: 280px;
-        }
-        @media screen and (max-width: 300px) {
-          min-width: 250px;
-        }
-        @media screen and (min-width: 2000px) {
-          min-width: 500px;
-          height: 350px;
-        }
-      }
-      h2 {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-
-        color: var(--primary-color);
-        font-size: 35px;
-        text-shadow: 5px 9px 5px rgba(0, 0, 0, 0);
-
-        @media screen and (max-width: 300px) {
-          font-size: 25px;
-        }
-      }
-    }
+  @media screen and (max-width: 900px) {
+    grid-template-columns: 1fr;
   }
+}
+
+.searchRow {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
 }

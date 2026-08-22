@@ -1,30 +1,33 @@
 .app__navbar {
   width: 100%;
-  height: 4rem;
+  height: 4.4rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-
-  background: var(--black-color);
+  background: rgba(28, 20, 20, 0.94);
+  backdrop-filter: blur(16px);
   position: fixed;
   z-index: 5;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .app__navbar_logo {
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  padding: 1rem 2rem;
+  padding: 1rem 1.5rem;
 
   div {
     color: var(--primary-color);
     text-align: center;
-    font-size: 25px;
+    font-size: 22px;
+    font-weight: 700;
 
     @media screen and (max-width: 900px) {
       display: none;
     }
   }
+
   img {
     margin: 0 0.5rem;
     width: 40px;
@@ -35,30 +38,44 @@
 .app__navbar_links {
   flex: 1;
   display: flex;
-
   height: 100%;
   justify-content: flex-end;
   align-items: center;
   color: var(--primary-color);
-  background-color: var(--black-color);
-  padding-right: 1rem;
-  font-size: 20px;
+  padding-inline-end: 1rem;
+  font-size: 16px;
+  gap: 0.2rem;
 
-  list-style: none;
-
-  a {
-    padding: 0 1rem;
+  a,
+  button {
+    padding: 0 0.95rem;
     height: 100%;
     display: flex;
     align-items: center;
-    text-decoration: none;
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
 
-    text-transform: capitalize;
-    transition: all 0.3s ease-in-out;
+  a:hover,
+  button:hover,
+  .active {
+    color: var(--secondary-color);
+  }
+
+  .cta {
+    margin: 0.7rem 0.8rem 0.7rem 0.4rem;
+    height: auto;
+    border-radius: 999px;
+    background: var(--secondary-color);
+    color: var(--primary-color);
 
     &:hover {
-      background-color: var(--primary-color);
-      color: var(--secondary-color);
+      background: var(--secondary-hover);
+      color: var(--primary-color);
     }
   }
 
@@ -67,48 +84,11 @@
   }
 }
 
-.dropdown {
-  position: relative;
-  display: inline-block;
-  margin: 0 1rem;
-  cursor: pointer;
-
-  &:hover {
-    .dropdown_content {
-      display: block;
-    }
-  }
-}
-
-.dropdown_content {
-  display: none;
-  position: absolute;
-
-  // top: 50px;
-  right: 0;
-  background-color: #f9f9f9;
-  min-width: 160px;
-  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
-  z-index: 1;
-
-  a {
-    color: black;
-    padding: 12px 16px;
-    text-decoration: none;
-    display: block;
-
-    &:hover {
-      background-color: #f1f1f1;
-    }
-  }
-}
-
 .app__navbar_menu {
   width: 35px;
   height: 35px;
   position: relative;
-  margin-right: 2rem;
-
+  margin-inline-end: 1.4rem;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -118,64 +98,57 @@
     height: 100%;
     color: var(--white-color);
   }
+
   .app__navbar_menu_container {
     position: fixed;
     top: 0;
     bottom: 0;
-    right: 0;
+    inset-inline-end: 0;
     z-index: 5;
-
     padding: 1rem;
-    width: 60%;
+    width: 78%;
+    max-width: 320px;
     height: 100vh;
     display: flex;
-    justify-content: flex-end;
     align-items: flex-end;
     flex-direction: column;
-
-    background-color: var(--white-color);
-    background-size: cover;
-    background-repeat: repeat;
-    box-shadow: 0 0 20px rgba(168, 168, 168, 0.15);
+    background-color: #241818;
 
     svg {
       width: 35px;
       height: 35px;
-      color: var(--secondary-color);
+      color: var(--primary-color);
       margin: 0.5rem 1rem;
     }
 
     ul {
       list-style: none;
       margin: 0;
-      padding: 0;
+      padding: 1rem;
       height: 100%;
       width: 100%;
       display: flex;
-      justify-content: flex-start;
-      align-items: flex-start;
       flex-direction: column;
 
       li {
-        margin: 1rem;
+        margin: 0.7rem 0;
 
-        a {
+        a,
+        button {
           color: var(--primary-color);
-          text-decoration: none;
-          font-size: 2rem;
-          text-transform: capitalize;
-          transition: all 0.3s ease-in-out;
-
-          &:hover {
-            color: var(--secondary-color);
-          }
+          background: none;
+          border: none;
+          font-size: 1.6rem;
+          cursor: pointer;
         }
       }
     }
+
     @media screen and (min-width: 900px) {
       display: none;
     }
   }
+
   @media screen and (min-width: 900px) {
     display: none;
   }

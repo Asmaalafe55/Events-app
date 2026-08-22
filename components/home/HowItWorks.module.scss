@@ -1,0 +1,39 @@
+.section {
+  padding: 5rem 0;
+  background: var(--page-bg);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-top: 2rem;
+
+  @media screen and (max-width: 800px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: var(--white-color);
+  border-radius: 22px;
+  padding: 1.8rem;
+  box-shadow: var(--shadow);
+  min-height: 180px;
+
+  span {
+    color: var(--secondary-color);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  h3 {
+    margin: 0.7rem 0 0.5rem;
+    font-size: 1.5rem;
+  }
+
+  p {
+    color: var(--muted);
+    line-height: 1.5;
+  }
+}

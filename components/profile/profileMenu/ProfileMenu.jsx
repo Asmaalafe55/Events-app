@@ -5,28 +5,30 @@ import {
   PieChartOutlined,
   SettingOutlined,
 } from '@ant-design/icons';
+import { useI18n } from '../../../context/LanguageContext';
 
 const ProfileMenu = ({ onMenuSelect }) => {
+  const { t } = useI18n();
   const items = [
     {
       key: '1',
       icon: <UserOutlined />,
-      label: 'Profile',
+      label: t('profile.title'),
     },
     {
       key: 'sub1',
       icon: <PieChartOutlined />,
-      label: 'Events',
+      label: t('profile.events'),
       children: [
-        { key: '3', label: 'Liked' },
-        { key: '4', label: 'Registered' },
-        { key: '5', label: 'Expired' },
+        { key: '3', label: t('profile.liked') },
+        { key: '4', label: t('profile.registered') },
+        { key: '5', label: t('profile.expired') },
       ],
     },
     {
       key: '9',
       icon: <SettingOutlined />,
-      label: 'Settings',
+      label: t('profile.settings'),
     },
   ];
 

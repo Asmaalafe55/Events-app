@@ -1,104 +1,157 @@
-@import '../../styles/buttons.module.scss';
 .single_event_container {
-  display: flex;
-  padding-top: 4rem;
-  background-color: var(--white-color);
+  padding: 6.5rem 0 4rem;
+  background: var(--page-bg);
   color: var(--black-color);
-  flex-direction: column;
 }
 
 .single_event {
-  display: flex;
-  flex-direction: row;
-  background-color: var(--white-color);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
 
-  div {
-    display: flex;
-    flex-direction: column;
-    width: 50%;
-    padding: 1rem 2rem;
-    background-color: var(--white-color);
-
-    h1 {
-      font-size: 55px;
-      padding: 2rem 0;
-
-      text-shadow: 4px 8px 5px rgba(0, 0, 0, 0.25);
-
-      @media screen and (max-width: 600px) {
-        font-size: 40px;
-      }
-    }
-
-    p {
-      font-size: 35px;
-      font-feature-settings: 'pnum' on, 'lnum' on;
-      @media screen and (max-width: 600px) {
-        font-size: 25px;
-      }
-    }
-    @media screen and (max-width: 900px) {
-      width: 100%;
-    }
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.05;
+    margin-bottom: 0.8rem;
   }
+
+  p {
+    font-size: 1.15rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
   img {
-    width: 50%;
-    @media screen and (max-width: 900px) {
-      width: 100%;
-      height: 50%;
-    }
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 28px;
+    box-shadow: var(--shadow);
   }
 
   @media screen and (max-width: 900px) {
-    flex-direction: column;
+    grid-template-columns: 1fr;
+  }
+}
+
+.countdown {
+  color: var(--secondary-color) !important;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+
+.meta {
+  list-style: none;
+  margin: 1.4rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--black-color);
+    font-size: 1rem;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
   }
 }
 
 .single_event_form {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1rem 2rem;
-
-  width: 100%;
-  background-color: var(--lightGray-color);
+  margin-top: 2.4rem;
+  background: var(--white-color);
+  border-radius: 24px;
+  padding: 1.8rem;
+  box-shadow: var(--shadow);
+  text-align: center;
 
   label {
-    font-size: 40px;
-    padding: 1rem 0;
-
-    @media screen and (max-width: 600px) {
-      font-size: 30px;
-    }
+    display: block;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
   }
 
   form {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    .single_event_input {
-      font-family: 'NoirPro';
-      padding: 0 1rem;
-      font-size: 15px;
-      color: var(--black-color);
-
-      border-style: none;
-      text-decoration: none;
-      border-radius: 20px;
-      background-color: var(--primary-color);
-      box-shadow: 4px 8px 5px rgba(0, 0, 0, 0.25);
-      max-width: 300px;
-      min-width: 250px;
-      height: 60px;
-
-      &:focus {
-        border-style: none;
-        text-decoration: none;
-      }
-    }
-    button {
-      @extend .button_type1;
-    }
+    justify-content: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
   }
+}
+
+.single_event_input {
+  height: 50px;
+  min-width: 260px;
+  border: 1px solid var(--lightGray-color);
+  border-radius: 999px;
+  padding: 0 1.1rem;
+  background: var(--page-bg);
+}
+
+.success {
+  color: #1f7a3a;
+  margin-top: 0.8rem;
+}
+
+.error {
+  color: var(--secondary-color);
+  margin-top: 0.8rem;
+}
+
+.organizer {
+  margin-top: 0.8rem;
+  color: var(--muted);
+}
+
+.related {
+  margin-top: 3rem;
+
+  h2 {
+    margin-bottom: 1.2rem;
+  }
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+
+  @media screen and (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.map {
+  width: 100%;
+  min-height: 280px;
+  border: 0;
+  border-radius: 24px;
+  margin-top: 1.6rem;
+}
+
+.weather {
+  margin: 0.6rem 0 1rem;
+  color: var(--black-color) !important;
+}
+
+.ok {
+  color: #1f7a3a !important;
+  font-weight: 700;
+}
+
+.warn {
+  color: #8a5a12 !important;
+  font-weight: 700;
 }

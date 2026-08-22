@@ -1,51 +1,30 @@
 import styles from './Banner.module.scss';
-import Image from 'next/image';
 import images from '../../public/images/images';
 
 const Banner = ({ start, end, reverse = false }) => {
   const sectionStyle = reverse ? styles.move_reverse : styles.move;
 
   return (
-    <div className={styles.inner}>
+    <div className={styles.inner} dir="ltr">
       <div
         className={styles.wrapper}
         style={{
-          transform: reverse && 'translateX(-200%)',
+          transform: reverse ? 'translateX(-200%)' : undefined,
         }}
       >
-        <section className={sectionStyle}>
-          {images.slice(start, end).map((e, i) => (
-            <Image
-              key={i}
-              width={100}
-              height={100}
-              src={e}
-              alt={`event-${i}`}
-            />
-          ))}
-        </section>
-        <section className={sectionStyle}>
-          {images.slice(start, end).map((e, i) => (
-            <Image
-              key={i}
-              width={100}
-              height={100}
-              src={e}
-              alt={`event-${i}`}
-            />
-          ))}
-        </section>
-        <section className={sectionStyle}>
-          {images.slice(start, end).map((e, i) => (
-            <Image
-              key={i}
-              width={100}
-              height={100}
-              src={e}
-              alt={`event-${i}`}
-            />
-          ))}
-        </section>
+        {[0, 1, 2].map((copy) => (
+          <section className={sectionStyle} key={copy}>
+            {images.slice(start, end).map((image, i) => (
+              <img
+                key={`${copy}-${i}`}
+                src={image.src || image}
+                width={150}
+                height={150}
+                alt={`event-${i}`}
+              />
+            ))}
+          </section>
+        ))}
       </div>
     </div>
   );

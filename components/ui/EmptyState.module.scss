@@ -1,0 +1,24 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--black-color);
+
+  h3 {
+    font-size: 1.6rem;
+  }
+
+  p {
+    color: var(--muted);
+    max-width: 420px;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

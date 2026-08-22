@@ -175,7 +175,7 @@
   border-radius: 30px;
   border-bottom-right-radius: 0;
   border-top-right-radius: 0;
-  background-color: #669bbc;
+  background-color: var(--secondary-color);
   color: var(--white-color);
   padding: 12px 25px;
 
@@ -190,7 +190,7 @@
   box-shadow: -5px 6px 20px 0px rgba(26, 26, 26, 0.4);
 
   &:hover {
-    background-color: #527090;
+    background-color: var(--secondary-hover);
     box-shadow: -5px 6px 20px 0px rgba(88, 88, 88, 0.569);
   }
 }

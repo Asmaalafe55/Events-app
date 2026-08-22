@@ -3,7 +3,7 @@
   width: 100%;
   align-items: center;
   justify-content: center;
-  min-height: calc(150vh - 10rem);
+  min-height: calc(100vh - 8rem);
   margin: auto;
 
   background-image: url('../../public/images/signin.png');
@@ -26,6 +26,7 @@
     .form_container {
       width: 300px;
       min-height: 400px;
+      width: min(360px, 92vw);
 
       @media screen and (max-width: 300px) {
         width: 100%;

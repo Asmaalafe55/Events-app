@@ -1,0 +1,36 @@
+.page {
+  padding: 7rem 0 5rem;
+  min-height: 80vh;
+  background: var(--page-bg);
+
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    margin-bottom: 2rem;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-width: 760px;
+
+  details {
+    background: var(--white-color);
+    border-radius: 16px;
+    padding: 1rem 1.2rem;
+    box-shadow: var(--shadow);
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  p {
+    margin-top: 0.7rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+}

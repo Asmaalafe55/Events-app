@@ -1,0 +1,19 @@
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--secondary-color);
+  color: var(--primary-color);
+  padding: 0.6rem 1rem;
+  z-index: 20;
+
+  &:focus {
+    left: 0.5rem;
+    top: 0.5rem;
+  }
+}
+
+html[dir='rtl'] .skip:focus {
+  left: auto;
+  right: 0.5rem;
+}

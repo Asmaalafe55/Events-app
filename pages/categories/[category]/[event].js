@@ -6,29 +6,15 @@ const Event = ({ data }) => <SingleEvent data={data} />;
 
 export default Event;
 
-export async function getStaticPaths() {
-  const { data } = await axios.get('/events');
-  const allPaths = data.map((path) => {
-    return {
-      params: {
-        category: path.category.category,
-        event: path.id,
-      },
-    };
-  });
-  return {
-    paths: allPaths,
-    fallback: false,
-  };
-}
-
-export async function getStaticProps(context) {
+export async function getServerSideProps(context) {
   const id = context?.params.event;
-  const { data } = await axios.get('/events');
-
-  const eventData = data.find((e) => e.id === id);
-
-  return {
-    props: { data: eventData },
-  };
+  try {
+    const { data } = await axios.get(`/events/${id}`);
+    if (!data) {
+      return { notFound: true };
+    }
+    return { props: { data } };
+  } catch {
+    return { notFound: true };
+  }
 }

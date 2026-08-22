@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Layout, theme } from 'antd';
+import { Layout } from 'antd';
 import { useRouter } from 'next/router';
 import ProfileCard from './profileCard/ProfileCard';
 import LikedEvents from './events/liked/LikedEvents';
@@ -7,69 +7,59 @@ import RegisteredEvents from './events/registered/RegisteredEvents';
 import ExpiredEvents from './events/expired/ExpiredEvents';
 import Setting from './settings/Setting';
 import ProfileMenu from './profileMenu/ProfileMenu';
+import { useAuth } from '../../context/AuthContext';
+import { useI18n } from '../../context/LanguageContext';
 import style from './Profile.module.scss';
 
 const { Content, Sider } = Layout;
 
-const Profile = ({ data }) => {
-  const [name, setName] = useState(
-    data ? `${data.firstName} ${data.lastName}` : ''
-  );
-  const [description, setDescription] = useState('Hello! This is me 👋🏼');
+const Profile = ({ data, onUserUpdated }) => {
   const [selectedKey, setSelectedKey] = useState('1');
-
-  const {
-    token: { colorBgContainer },
-  } = theme.useToken();
-
+  const { isLoggedIn, ready } = useAuth() || {};
+  const { t, isRtl } = useI18n();
   const router = useRouter();
 
   useEffect(() => {
-    const isLoggedIn = localStorage.getItem('accessToken');
-    if (!isLoggedIn) {
+    if (ready && !isLoggedIn) {
       router.push('/auth/sign-in');
     }
-  }, [router]);
+  }, [router, isLoggedIn, ready]);
 
   const renderContent = () => {
     switch (selectedKey) {
       case '1':
-        return <ProfileCard title={name} description={description} />;
+        return <ProfileCard data={data} />;
       case '3':
         return <LikedEvents data={data} />;
       case '4':
         return <RegisteredEvents data={data} />;
       case '5':
         return <ExpiredEvents data={data} />;
-
       case '9':
-        return <Setting data={data} />;
-      // Add cases for other keys and corresponding components here
+        return <Setting data={data} onUserUpdated={onUserUpdated} />;
       default:
-        return <ProfileCard />;
+        return <ProfileCard data={data} />;
     }
   };
 
   return (
     <div className={style.profile_page}>
-      <Layout className={style.layout}>
-        <Sider width={200} style={{ background: colorBgContainer }}>
-          <ProfileMenu onMenuSelect={setSelectedKey} />
-        </Sider>
-
-        <Layout style={{ padding: '24px' }}>
-          <Content
-            style={{
-              padding: 24,
-              margin: 0,
-              minHeight: 280,
-              background: colorBgContainer,
-            }}
-          >
-            <div className={style.content}>{renderContent()}</div>
-          </Content>
+      <div className="page-shell">
+        <p className="section-kicker">{t('profile.kicker')}</p>
+        <h1>{t('profile.title')}</h1>
+        <Layout className={style.layout}>
+          <Sider width={220} className={style.sider} theme="light">
+            <ProfileMenu onMenuSelect={setSelectedKey} />
+          </Sider>
+          <Layout>
+            <Content className={style.contentWrap}>
+              <div className={style.content} dir={isRtl ? 'rtl' : 'ltr'}>
+                {renderContent()}
+              </div>
+            </Content>
+          </Layout>
         </Layout>
-      </Layout>
+      </div>
     </div>
   );
 };

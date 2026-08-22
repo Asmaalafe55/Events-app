@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "title": "EventsApp — Register for events in Israel",
+    "description": "Find concerts, festivals, and conferences in Tel Aviv, Jerusalem, Haifa, Eilat, and Be'er Sheva. Save, register, add to calendar."
+  },
+  "nav": {
+    "cities": "Cities",
+    "search": "Search",
+    "about": "About",
+    "faq": "FAQ",
+    "map": "Map",
+    "profile": "Profile",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "logout": "Log out",
+    "menu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language"
+  },
+  "hero": {
+    "kicker": "Events in Israel",
+    "title": "Discover & register for exciting events across Israel",
+    "subtitle": "Join concerts, festivals, and conferences — in Hebrew, Arabic, and English.",
+    "getStarted": "Get started",
+    "explore": "Explore cities"
+  },
+  "search": {
+    "placeholder": "Search events, cities, venues...",
+    "button": "Search",
+    "title": "Search all events",
+    "results": "Results for “{q}”",
+    "empty": "No matching events",
+    "emptyText": "Try a city like Tel Aviv, or a type like concert or festival."
+  },
+  "home": {
+    "happening": "Happening next",
+    "featured": "Featured upcoming events",
+    "seeAll": "See all events",
+    "destinations": "Destinations",
+    "topCities": "Cities in Israel",
+    "how": "How it works",
+    "howTitle": "From discovery to the door in three steps.",
+    "step1Title": "Discover",
+    "step1Text": "Browse cities or search by concert, festival, expo, or venue.",
+    "step2Title": "Save & register",
+    "step2Text": "Like the nights you want, then register with one email.",
+    "step3Title": "Show up",
+    "step3Text": "Keep tickets in your profile. Add to calendar or save a QR code.",
+    "statsEvents": "Live events",
+    "statsCities": "Cities",
+    "statsRegs": "Registrations",
+    "statsSaved": "Saved nights"
+  },
+  "event": {
+    "register": "Register for this event",
+    "ended": "This event has ended",
+    "save": "Save",
+    "saved": "Saved",
+    "share": "Share",
+    "calendar": "Add to calendar",
+    "whatsapp": "WhatsApp",
+    "related": "You might also like",
+    "accessible": "Wheelchair accessible",
+    "notAccessible": "Limited step-free access",
+    "weather": "Weather at the venue",
+    "organized": "Organized by",
+    "attendees": "registered",
+    "ticket": "Your ticket",
+    "copyLink": "Event link copied",
+    "print": "Print ticket",
+    "backToEvent": "Back to event",
+    "ticketLead": "Show this QR code at the door. A copy is also in your profile if you signed in.",
+    "qrHint": "Ticket ID"
+  },
+  "cities": {
+    "kicker": "Destinations",
+    "title": "Choose a city",
+    "lead": "Tel Aviv, Jerusalem, Haifa, Eilat, and Be'er Sheva.",
+    "filter": "Filter cities",
+    "guide": "City guide",
+    "eventsIn": "Events in {city}",
+    "allTypes": "All types",
+    "soonest": "Soonest first",
+    "popular": "Most liked"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "email": "Email",
+    "password": "Password",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "confirm": "Confirm password",
+    "forgot": "Forgot password?",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "demoHint": "Demo accounts are listed in the project .env file.",
+    "signingIn": "Signing in...",
+    "creating": "Creating account...",
+    "reset": "Reset password",
+    "sendReset": "Send reset link",
+    "resetSent": "If this email has an account, we will send reset instructions. For the demo, use the accounts in .env.",
+    "backTo": "Back to",
+    "demoTitle": "Demo accounts",
+    "fill": "Use"
+  },
+  "profile": {
+    "kicker": "Your space",
+    "title": "Profile",
+    "liked": "Liked",
+    "registered": "Registered",
+    "expired": "Past",
+    "settings": "Settings",
+    "bio": "Add a short bio in Settings.",
+    "save": "Save changes",
+    "updated": "Profile updated",
+    "loading": "Loading your profile...",
+    "loadingLiked": "Loading liked events...",
+    "loadingRegistered": "Loading registered events...",
+    "loadingPast": "Loading past events...",
+    "noLiked": "No liked events yet",
+    "noLikedText": "Save an event from any event page and it will show up here.",
+    "noRegistered": "No upcoming registrations",
+    "noRegisteredText": "Register from an event page and we will keep it here.",
+    "noPast": "No past events yet",
+    "noPastText": "After an event date passes, it will move here.",
+    "findEvents": "Find events",
+    "browseEvents": "Browse events",
+    "backProfile": "Back to profile",
+    "events": "Events",
+    "avatar": "Avatar URL",
+    "address": "Address"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "help": "Help",
+    "items": [
+      {
+        "q": "Is EventsApp free to use?",
+        "a": "Creating an account, browsing events, and saving nights you like is free. Some events themselves have a ticket price shown on the event page."
+      },
+      {
+        "q": "How do I register for an event?",
+        "a": "Open any event page and submit the email you want used for the guest list. You will get a QR ticket you can save or print."
+      },
+      {
+        "q": "Can I use Hebrew or Arabic?",
+        "a": "Yes. Use the language switcher in the header. Hebrew and Arabic use a right-to-left layout."
+      },
+      {
+        "q": "Are the venues wheelchair accessible?",
+        "a": "Each event page says whether step-free access is available. Look for the accessibility badge on the card and the event page."
+      },
+      {
+        "q": "How do I add an event to my calendar?",
+        "a": "On the event page, tap Add to calendar. That downloads an .ics file that works with Google Calendar, Apple Calendar, and Outlook."
+      }
+    ]
+  },
+  "about": {
+    "kicker": "Our story",
+    "title": "About us",
+    "p1": "EventsApp helps you find a night out in Israel — concerts, film festivals, desert gatherings, and conferences — then register without the usual runaround.",
+    "p2": "The site works in English, Hebrew, and Arabic, including right-to-left layout, so more people can use it comfortably.",
+    "cta": "Browse cities"
+  },
+  "contact": {
+    "kicker": "Talk to us",
+    "title": "Contact us",
+    "name": "Full name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send",
+    "sent": "Your message has been sent.",
+    "fail": "Could not send your message. Please try again.",
+    "placeholderName": "Your full name",
+    "placeholderEmail": "you@email.com",
+    "placeholderMessage": "How can we help?"
+  },
+  "footer": {
+    "subscribe": "Subscribe",
+    "submit": "Submit"
+  },
+  "a11y": {
+    "skip": "Skip to main content",
+    "main": "Main content"
+  },
+  "empty": {
+    "title": "Nothing here yet",
+    "text": "Try another search or browse a city.",
+    "cta": "Browse cities"
+  },
+  "map": {
+    "title": "Events on the map",
+    "lead": "Every pin is a real venue in Israel. Open an event to register.",
+    "open": "Open event"
+  }
+}

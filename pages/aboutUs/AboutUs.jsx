@@ -1,27 +1,31 @@
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { imagesArray } from '../../public/images/images';
 import styles from './AboutUs.module.scss';
+import { useI18n } from '../../context/LanguageContext';
 
 const AboutUs = () => {
+  const { t } = useI18n();
   return (
-    <div className={styles.left_right}>
-      <div className={styles.about_left_side}>
-        <h1>About Us</h1>
-        <p>
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-          aliquip ex ea commodo consequat. Duis aute irure dolor in
-          reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-          pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-          culpa qui officia deserunt mollit anim id est laborum."
-        </p>
+    <section className={styles.left_right}>
+      <div className="page-shell">
+        <div className={styles.grid}>
+          <div className={styles.about_left_side}>
+            <p className="section-kicker">{t('about.kicker')}</p>
+            <h1>{t('about.title')}</h1>
+            <p>{t('about.p1')}</p>
+            <p>{t('about.p2')}</p>
+            <Link href="/categories" className="primary_button">
+              {t('about.cta')}
+            </Link>
+          </div>
+          <div className={styles.about_right_side}>
+            <Image src={imagesArray.about} alt={t('about.title')} width={520} height={420} />
+          </div>
+        </div>
       </div>
-      <div className={styles.about_right_side}>
-        <Image src={imagesArray.about} alt="about" width={500} />
-      </div>
-    </div>
+    </section>
   );
 };
 

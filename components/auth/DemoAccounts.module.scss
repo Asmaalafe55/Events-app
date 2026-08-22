@@ -1,0 +1,40 @@
+.box {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.8rem;
+  background: #fff;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: start;
+
+  p {
+    font-weight: 700;
+    color: var(--black-color);
+    padding: 0 0 0.4rem !important;
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  button {
+    border: 0;
+    background: var(--secondary-color);
+    color: #fff;
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    cursor: pointer;
+    font-size: 0.7rem;
+  }
+}

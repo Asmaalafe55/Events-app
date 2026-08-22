@@ -1,3 +1,33 @@
+.card {
+  display: flex;
+  gap: 1.4rem;
+  align-items: center;
+  width: 100%;
+}
+
 .avatar {
-  box-shadow: 5px 5px 10px #b3b3b3, -5px -5px 10px #ffffff;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--secondary-color);
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.card h2 {
+  margin-bottom: 0.3rem;
+}
+
+.card p {
+  color: var(--muted);
+}
+
+.bio {
+  margin-top: 0.6rem;
+  color: var(--black-color) !important;
 }

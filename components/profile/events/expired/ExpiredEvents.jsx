@@ -1,8 +1,44 @@
-import React from 'react';
-import style from './ExpiredEvents.module.scss';
+import React, { useEffect, useState } from 'react';
+import axios from '../../../../utils/axios';
+import EventCard from '../../../ui/EventCard';
+import EmptyState from '../../../ui/EmptyState';
+import { isPastEvent } from '../../../../utils/eventHelpers';
+import { useI18n } from '../../../../context/LanguageContext';
+import styles from '../ProfileEvents.module.scss';
 
 const ExpiredEvents = ({ data }) => {
-  return <div>Expired Events</div>;
+  const { t } = useI18n();
+  const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!data?._id) return;
+    axios
+      .get(`/users/${data._id}/registered-events`)
+      .then((res) => setEvents((res.data || []).filter(isPastEvent)))
+      .catch(() => setEvents([]))
+      .finally(() => setLoading(false));
+  }, [data?._id]);
+
+  if (loading) return <p>{t('profile.loadingPast')}</p>;
+  if (!events.length) {
+    return (
+      <EmptyState
+        title={t('profile.noPast')}
+        text={t('profile.noPastText')}
+        href="/profile"
+        cta={t('profile.backProfile')}
+      />
+    );
+  }
+
+  return (
+    <div className={styles.grid}>
+      {events.map((event) => (
+        <EventCard key={event.id} event={event} />
+      ))}
+    </div>
+  );
 };
 
 export default ExpiredEvents;

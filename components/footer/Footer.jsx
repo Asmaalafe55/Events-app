@@ -1,10 +1,10 @@
 import React, { useRef, useState } from 'react';
 import axios from '../../utils/axios';
-
+import Link from 'next/link';
 import { HiPhone, HiMail } from 'react-icons/hi';
 import ButtomFooter from './ButtomFooter';
 import styles from './Footer.module.scss';
-
+import { useI18n } from '../../context/LanguageContext';
 import {
   AiFillFacebook,
   AiFillInstagram,
@@ -14,76 +14,76 @@ import {
 const Footer = () => {
   const inputEmail = useRef();
   const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const { t } = useI18n();
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    const emailValue = inputEmail.current.value;
-
+    setError('');
+    setMessage('');
     try {
       const response = await axios.post('/emailNewsletter', {
-        email: emailValue,
+        email: inputEmail.current.value,
       });
-
       setMessage(response.data.message);
       inputEmail.current.value = '';
-    } catch (e) {
-      console.log('ERROR', e);
+    } catch {
+      setError('—');
     }
   };
+
   return (
     <footer>
       <div className={styles.footer}>
         <div className={styles.links}>
-          <a href="">About us</a>
-          <a href="">Pricing</a>
-          <a href="">Business</a>
-          <a href="">Users</a>
-          <a href="">Jobs</a>
-          <a href="">FAQ</a>
-          <a href="">Legal</a>
+          <Link href="/aboutUs">{t('nav.about')}</Link>
+          <Link href="/categories">{t('nav.cities')}</Link>
+          <Link href="/map">{t('nav.map')}</Link>
+          <Link href="/search">{t('nav.search')}</Link>
+          <Link href="/faq">{t('nav.faq')}</Link>
+          <Link href="/#contact">{t('contact.title')}</Link>
         </div>
         <div className={styles.middle}>
           <div className={styles.contact_info}>
             <div>
-              <HiPhone />
-              <div>+01 555 99 0342</div>
+              <HiPhone aria-hidden />
+              <div>+972 3-555-0342</div>
             </div>
             <div>
-              <HiMail />
+              <HiMail aria-hidden />
               <div>info@events.com</div>
             </div>
           </div>
-
           <div className={styles.social_media}>
-            <a href="">
+            <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook">
               <AiFillFacebook />
             </a>
-            <a href="">
+            <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
               <AiFillInstagram />
             </a>
-            <a href="">
+            <a href="https://twitter.com" target="_blank" rel="noreferrer" aria-label="Twitter">
               <AiFillTwitterCircle />
             </a>
           </div>
         </div>
 
         <form className={styles.subscribe} onSubmit={onSubmit}>
-          <p>SUBSCRIBE</p>
+          <p>{t('footer.subscribe')}</p>
           <input
             ref={inputEmail}
             className={styles.subscribe_input}
             type="email"
-            id="email"
+            id="newsletter-email"
             name="email"
-            placeholder="Your e-mail"
+            placeholder={t('auth.email')}
+            required
           />
           <button className={styles.submit_btn} type="submit">
-            SUBMIT
+            {t('footer.submit')}
           </button>
-          <p>{message}</p>
+          <p>{message || error}</p>
         </form>
       </div>
-
       <ButtomFooter />
     </footer>
   );

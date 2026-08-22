@@ -9,8 +9,10 @@
 
 .left__right {
   display: flex;
+  flex-direction: row;
   background-color: #ffffff;
   padding: 2rem 0;
+  direction: ltr;
 
   @media screen and (max-width: 900px) {
     flex-direction: column;
@@ -19,6 +21,7 @@
 
 .header__left__side {
   width: 60%;
+  flex-shrink: 0;
 
   @media screen and (max-width: 900px) {
     width: 100%;
@@ -57,10 +60,21 @@
       font-weight: 400;
     }
   }
+  a,
   form {
     align-self: center;
     button {
       @extend .button_type1;
     }
   }
+}
+
+.search_row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0 1.5rem 2rem;
+  background: #ffffff;
 }

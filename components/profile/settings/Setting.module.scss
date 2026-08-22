@@ -1,0 +1,35 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 520px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-weight: 700;
+  }
+
+  input,
+  textarea {
+    height: 44px;
+    border: 1px solid var(--lightGray-color);
+    border-radius: 12px;
+    padding: 0 0.9rem;
+    font: inherit;
+  }
+
+  textarea {
+    height: 100px;
+    padding: 0.7rem 0.9rem;
+  }
+}
+
+.success {
+  color: #1f7a3a;
+}
+
+.error {
+  color: var(--secondary-color);
+}
