@@ -9,19 +9,26 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "antd": "^5.6.3",
-    "axios": "^1.7.4",
+    "antd": "^5.27.0",
+    "axios": "^1.19.0",
     "framer-motion": "^8.0.2",
-    "googleapis": "^112.0.0",
-    "joi": "^17.9.2",
-    "next": "^14.2.10",
+    "joi": "^17.13.3",
+    "next": "15.5.23",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "react-icons": "^4.7.1"
   },
   "devDependencies": {
-    "@babel/plugin-transform-runtime": "^7.24.7",
-    "dotenv": "^16.3.1",
-    "sass": "^1.59.2"
+    "eslint": "^8.57.1",
+    "eslint-config-next": "15.5.23",
+    "sass": "1.77.8"
+  },
+  "overrides": {
+    "postcss": "8.5.26",
+    "qs": "6.14.0",
+    "glob": "10.5.0",
+    "brace-expansion": "2.1.4",
+    "minimatch": "9.0.7",
+    "sharp": "0.35.3"
   }
 }
